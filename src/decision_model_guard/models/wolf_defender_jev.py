@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from ..util import pick_device, require
 
 REPO = "patronus-studio/wolf-defender-jev"
-REVISION = "5ed7c44d8ee16b0c517952ad58e264e00ec7bbac"    # the PyTorch path runs the repository's code: pinned for REPO
+REVISION = "8cd431a3b997cce58d67e3512257ded01258000f"    # the PyTorch path runs the repository's code: pinned for REPO
 
 
 def _load_class(folder: str):
