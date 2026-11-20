@@ -1,9 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-11-20)
 
 ### Changed
 
+- `WolfDefenderJev.from_pretrained()` on PyTorch loads the updated Wolf Defender Jev (hub revision `8cd431a3`) instead of
+  `5ed7c44d`. The update gives fewer false positives on harmful-request decisions (XSTest 35.2 % -> 28.8 %, macro balanced
+  accuracy over 33 held-out benchmarks 92.8 -> 93.1) with security results on the level of the previous weights; the
+  model card on Hugging Face has the numbers. The ONNX path always loads the current hub version and already serves
+  the update. Pass `revision="5ed7c44d8ee16b0c517952ad58e264e00ec7bbac"` to keep the previous weights.
+- ONNX agreement of the updated Jev with its PyTorch weights: 99.1 % (`mixed`) and 98.8 % (`int8_int4_embeddings`) of
+  900 stress decisions; on the 120 bundled decisions 110 / 111 with ONNX Runtime 1.23.2, 119 / 118 with 1.26 and
+  118 / 117 with 1.31 (`int8_int4_embeddings` / `mixed`).
 - The claim detector on Hugging Face (`patronus-studio/decision-steering-gate`) is v2: retrained on more and harder
   data, pruned to 16 layers and a 128k vocabulary. It finds 96-98 % instead of 47-78 % of held-out claims in 15
   languages and flags 2.2 % instead of 11 % of benign texts with claim vocabulary; `int8_int4_embeddings` is 58 MB
